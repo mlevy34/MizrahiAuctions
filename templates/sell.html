@@ -1,45 +1,247 @@
+th an option to upload photographs or documents.
+1. Replace templates/sell.html
+
 {% extends "base.html" %}
 
-{% block title %}Sell With Us | Mizrahi Judaica Auctions{% endblock %}
+{% block title %}Sell With Us | Mizrahi Rare Letters{% endblock %}
 
 {% block content %}
 
-<section class="page-hero">
-    <p class="eyebrow">CONSIGN WITH US</p>
-    <h1>Sell With Us</h1>
-    <p>Have seforim or manuscripts to sell?</p>
-</section>
+<!-- Hero -->
+<section class="sell-hero">
+    <div class="container">
+        <p class="eyebrow">SELL WITH US</p>
 
-<section class="section-padding">
+        <h1>Your rare letters,<br>presented to the world</h1>
 
-    <div class="sell-intro">
-        <p class="eyebrow">YOUR COLLECTION</p>
-        <h2>Let Us Help You Find the Right Buyer.</h2>
-
-        <p>
-            From a single rare volume to an entire library,
-            tell us about your collection and begin an inquiry.
+        <p class="sell-subtitle">
+            One important letter or an entire archive — we help
+            bring the history and significance of your collection
+            to the people who appreciate it.
         </p>
     </div>
+</section>
 
-    <form method="POST" class="contact-form sell-form">
 
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" required>
+<!-- How It Works -->
+<section class="sell-process section-padding">
+    <div class="container">
 
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" required>
+        <div class="section-heading">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>A simple process, handled with care</h2>
+        </div>
 
-        <label for="item_description">Describe Your Collection</label>
-        <textarea id="item_description" name="item_description"
-                  rows="6" required></textarea>
+        <div class="sell-steps">
 
-        <button type="submit" class="button button-primary">
-            Submit Inquiry
-        </button>
+            <div class="sell-step">
+                <span class="step-number">01</span>
+                <h3>Tell us what you have</h3>
+                <p>
+                    Call, email, or send us photographs of your
+                    letters. A short conversation is usually
+                    enough to begin evaluating your collection.
+                </p>
+            </div>
 
-    </form>
+            <div class="sell-step">
+                <span class="step-number">02</span>
+                <h3>We evaluate and catalog</h3>
+                <p>
+                    We examine the letters, research their
+                    historical significance, identify their
+                    authors, and prepare professional descriptions.
+                </p>
+            </div>
 
+            <div class="sell-step">
+                <span class="step-number">03</span>
+                <h3>We present your collection</h3>
+                <p>
+                    Your letters are photographed, cataloged,
+                    and presented to collectors and institutions
+                    interested in Jewish history.
+                </p>
+            </div>
+
+            <div class="sell-step">
+                <span class="step-number">04</span>
+                <h3>You receive your proceeds</h3>
+                <p>
+                    Following the auction, you receive an
+                    accounting of your items and payment
+                    according to the agreed consignment terms.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- What We Accept -->
+<section class="sell-accept section-padding">
+    <div class="container sell-accept-grid">
+
+        <div class="sell-accept-image">
+            <img
+                src="{{ url_for('static', filename='images/sell-letters.png') }}"
+                alt="Collection of historical handwritten letters"
+            >
+        </div>
+
+        <div class="sell-accept-content">
+            <p class="eyebrow">WHAT WE ACCEPT</p>
+
+            <h2>Preserving the written treasures of Klal Yisrael</h2>
+
+            <p>
+                We are interested in historically significant
+                letters and documents that preserve the voices,
+                experiences, and legacy of generations past.
+            </p>
+
+            <ul>
+                <li>Handwritten letters of gedolim and rabbanim</li>
+                <li>Historical rabbinic correspondence</li>
+                <li>Rare manuscripts and handwritten documents</li>
+                <li>Personal archives and collections of letters</li>
+                <li>Letters from distinguished Jewish figures</li>
+                <li>Important historical documents and ephemera</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Contact / Inquiry -->
+<section class="sell-inquiry section-padding">
+    <div class="container">
+
+        <div class="sell-inquiry-heading">
+            <p class="eyebrow">START THE CONVERSATION</p>
+            <h2>Have a letter or collection to share?</h2>
+            <p>
+                Tell us a little about what you have.
+                Our team will be happy to discuss it with you.
+            </p>
+        </div>
+
+        <div class="sell-inquiry-grid">
+
+            <div class="sell-contact-info">
+                <h3>Let's talk</h3>
+
+                <p>
+                    Whether you have a single letter or an
+                    extensive historical archive, we welcome
+                    your inquiry.
+                </p>
+
+                <div class="sell-contact-item">
+                    <span>Phone</span>
+                    <a href="tel:+13474926508">(347) 492-6508</a>
+                </div>
+
+                <div class="sell-contact-item">
+                    <span>Location</span>
+                    <p>Brooklyn, New York</p>
+                </div>
+
+                <a href="{{ url_for('contact.contact') }}" class="view-all">
+                    Visit our Contact Page →
+                </a>
+            </div>
+
+
+            <div class="sell-form-wrapper">
+                <h3>Tell us about your collection</h3>
+
+                <form
+                    action="{{ url_for('sell.sell') }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="sell-form"
+                >
+
+                    <div class="sell-form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Your email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="sell-form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Your phone number"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input
+                                type="text"
+                                id="state"
+                                name="state"
+                                placeholder="Your state"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Tell us about your letters</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Describe your letter, its author, date, history, or collection..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">Upload photographs or documents</label>
+                        <input
+                            type="file"
+                            id="file"
+                            name="file"
+                            accept="image/*,.pdf"
+                        >
+                        <small>You may attach photographs or a PDF.</small>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Submit Inquiry
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
 </section>
 
 {% endblock %}

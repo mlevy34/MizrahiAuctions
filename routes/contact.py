@@ -6,14 +6,11 @@ contact_bp = Blueprint("contact", __name__)
 @contact_bp.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        email = request.form.get("email", "").strip()
-        message = request.form.get("message", "").strip()
+        name = request.form.get("name")
+        email = request.form.get("email")
+        message = request.form.get("message")
 
-        if name and email and message:
-            flash("Thank you! Your message has been received.", "success")
-        else:
-            flash("Please complete all fields.", "error")
+        flash("Thank you for contacting us! We will be in touch soon.")
 
         return redirect(url_for("contact.contact"))
 

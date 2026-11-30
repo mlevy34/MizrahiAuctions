@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ letter.title }} | Mizrahi Rare Letters{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">RARE LETTERS COLLECTION</p>
+    <h1>{{ letter.title }}</h1>
+    <p>{{ letter.author }} · {{ letter.date }}</p>
+</section>
+
+<section class="section-padding">
+    <div class="lot-detail-grid">
+
+        <div class="lot-detail-image">
+            <img src="{{ url_for('static', filename=letter.image) }}"
+                 alt="{{ letter.title }}">
+        </div>
+
+        <div class="lot-detail-info">
+            <p class="eyebrow">{{ letter.category }}</p>
+
+            <h2>{{ letter.title }}</h2>
+
+            <p>{{ letter.description }}</p>
+
+            <div class="lot-meta">
+                <div>
+                    <span>Author</span>
+                    <strong>{{ letter.author }}</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong>{{ letter.date }}</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong>{{ letter.status }}</strong>
+                </div>
+            </div>
+
+            <div class="catalog-price">
+                <span>Current Bid</span>
+                <strong>${{ letter.current_bid }}</strong>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary">
+                    Login to Bid
+                </a>
+
+                <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">
+                    Register
+                </a>
+            </div>
+
+            <a href="{{ url_for('letters.catalog') }}" class="view-all">
+                ← Back to Catalog
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

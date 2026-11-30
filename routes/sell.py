@@ -6,15 +6,15 @@ sell_bp = Blueprint("sell", __name__)
 @sell_bp.route("/sell", methods=["GET", "POST"])
 def sell():
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        email = request.form.get("email", "").strip()
-        item_description = request.form.get("item_description", "").strip()
+        name = request.form.get("name")
+        email = request.form.get("email")
+        phone = request.form.get("phone")
+        state = request.form.get("state")
+        message = request.form.get("message")
 
-        if name and email and item_description:
-            flash("Thank you! Your submission has been received.", "success")
-        else:
-            flash("Please complete all required fields.", "error")
+        # The inquiry can be connected to email or a database next.
 
+        flash("Thank you! Your inquiry has been received.")
         return redirect(url_for("sell.sell"))
 
     return render_template("sell.html")

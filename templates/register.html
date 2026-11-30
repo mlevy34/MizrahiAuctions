@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Register to Bid | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+    <div class="auth-container">
+
+        <div class="auth-heading">
+            <span class="eyebrow">JOIN OUR AUCTIONS</span>
+            <h1>Register to Bid</h1>
+            <div class="gold-line"></div>
+            <p>Create your account to participate in Mizrahi Judaica Auctions.</p>
+        </div>
+
+        <form class="auth-form" action="{{ url_for('auth.register') }}" method="POST">
+
+            <h3>Personal Information</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fname">First Name *</label>
+                    <input type="text" id="fname" name="fname"
+                           placeholder="First name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lname">Last Name *</label>
+                    <input type="text" id="lname" name="lname"
+                           placeholder="Last name" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="Phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Email address" required>
+                </div>
+            </div>
+
+            <div class="auth-divider"></div>
+
+            <h3>Billing Address</h3>
+
+            <div class="form-group">
+                <label for="country">Country *</label>
+                <select id="country" name="country" required>
+                    <option value="">Select Country</option>
+                    <option value="United States">United States</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Israel">Israel</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="street">Street Address *</label>
+                <input type="text" id="street" name="street"
+                       placeholder="Street address" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city"
+                           placeholder="City" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="zip">ZIP / Postal Code *</label>
+                    <input type="text" id="zip" name="zip"
+                           placeholder="ZIP code" required>
+                </div>
+            </div>
+
+            <div class="auth-divider"></div>
+
+            <h3>Shipping Address</h3>
+
+            <label class="agreement-option">
+                <input type="checkbox" id="same-address"
+                       name="same_address" checked
+                       onchange="toggleShippingAddress()">
+                <span>My shipping address is the same as my billing address.</span>
+            </label>
+
+            <div id="shipping-fields" class="shipping-fields" hidden>
+
+                <div class="form-group">
+                    <label for="shipping-country">Country *</label>
+                    <input type="text" id="shipping-country"
+                           name="shipping_country"
+                           placeholder="Country" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="shipping-street">Street Address *</label>
+                    <input type="text" id="shipping-street"
+                           name="shipping_street"
+                           placeholder="Street address" disabled>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="shipping-city">City *</label>
+                        <input type="text" id="shipping-city"
+                               name="shipping_city"
+                               placeholder="City" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shipping-zip">ZIP / Postal Code *</label>
+                        <input type="text" id="shipping-zip"
+                               name="shipping_zip"
+                               placeholder="ZIP code" disabled>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-divider"></div>
+
+            <h3>Agreements & Preferences</h3>
+
+            <div class="agreement-list">
+
+                <label class="agreement-option">
+                    <input type="checkbox" name="data_consent" required>
+                    <span>
+                        I consent and accept the conditions on the
+                        processing of personal data. *
+                    </span>
+                </label>
+
+                <label class="agreement-option">
+                    <input type="checkbox" name="terms" required>
+                    <span>
+                        I agree to BidSpirit's
+                        <a href="https://bidspirit.com/services/portal/legal/en/terms.html"
+                           target="_blank">Terms of Use</a>
+                        and
+                        <a href="https://bidspirit.com/services/portal/legal/en/privacy.html"
+                           target="_blank">Privacy Policy</a>. *
+                    </span>
+                </label>
+
+                <label class="agreement-option">
+                    <input type="checkbox" name="auction_invitations">
+                    <span>
+                        Allow "Mizrahi Judaica Auctions" to send me
+                        invitations for new auctions.
+                    </span>
+                </label>
+
+            </div>
+
+            <button type="submit" class="btn auth-submit">
+                Register to Bid
+            </button>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </p>
+
+        </form>
+    </div>
+</section>
+
+<script>
+function toggleShippingAddress() {
+    const checkbox = document.getElementById("same-address");
+    const fields = document.getElementById("shipping-fields");
+    const inputs = fields.querySelectorAll("input");
+
+    fields.hidden = checkbox.checked;
+
+    inputs.forEach(input => {
+        input.disabled = checkbox.checked;
+        input.required = !checkbox.checked;
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,43 +1,127 @@
 {% extends "base.html" %}
 
-{% block title %}About Us | Mizrahi Judaica Auctions{% endblock %}
+{% block title %}About Us | Mizrahi Rare Letters{% endblock %}
 
 {% block content %}
 
-<section class="page-hero">
-    <p class="eyebrow">OUR STORY</p>
-    <h1>About Mizrahi Judaica Auctions</h1>
-    <p>Preserving the treasures of Klal Yisrael.</p>
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container">
+        <p class="eyebrow">ABOUT US</p>
+
+        <h1>A lifetime among<br>the treasures of Klal Yisrael</h1>
+
+        <p class="about-subtitle">
+            From a humble Brooklyn storefront to preserving
+            the rare letters and history of Klal Yisrael.
+        </p>
+    </div>
 </section>
 
-<section class="section-padding">
-    <div class="about-grid">
 
-        <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200"
-                 alt="Rare books and manuscripts">
-        </div>
+<!-- Our Story -->
+<section class="about-story section-padding">
+    <div class="container about-story-grid">
 
-        <div class="about-content">
-            <p class="eyebrow">TWO DECADES OF EXPERIENCE</p>
-            <h2>A Reputation Unmatched.</h2>
+        <div class="about-story-content">
+            <p class="eyebrow">OUR STORY</p>
+
+            <h2>Preserving History, One Letter at a Time</h2>
 
             <p>
-                Mizrahi Judaica Auctions is a Brooklyn auction house
-                dedicated to rare seforim, manuscripts, historical
-                letters and important Judaica.
+                Mizrahi began with a love for seforim, Jewish history,
+                and the treasured writings of generations past.
+                Over the years, our experience in the Judaica world
+                has brought us into contact with extraordinary
+                collections, manuscripts, and letters.
             </p>
 
             <p>
-                Our focus is on preserving and sharing the treasures
-                of Klal Yisrael through carefully presented auctions.
+                Among the most meaningful treasures are handwritten
+                letters from gedolim and distinguished figures in
+                Jewish history. Each letter offers a personal glimpse
+                into the lives, thoughts, and legacy of those who
+                helped shape Klal Yisrael.
             </p>
 
-            <a href="{{ url_for('auctions.auctions') }}" class="button button-primary">
-                Explore Auctions
-            </a>
+            <p>
+                Mizrahi Rare Letters brings that same care and
+                expertise to preserving, presenting, and sharing
+                these remarkable pieces of history with collectors
+                and enthusiasts around the world.
+            </p>
         </div>
 
+        <div class="about-story-image">
+            <img
+                src="{{ url_for('static', filename='images/about.jpg') }}"
+                alt="Rare historical Judaica collection"
+            >
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Values -->
+<section class="about-values section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">WHAT SETS US APART</p>
+            <h2>Our Commitment</h2>
+        </div>
+
+        <div class="about-values-grid">
+
+            <div class="about-value">
+                <h3>Expertise</h3>
+                <p>
+                    Years of experience in the seforim and Judaica
+                    world allow us to recognize the significance,
+                    history, and provenance of rare letters.
+                </p>
+            </div>
+
+            <div class="about-value">
+                <h3>Trust</h3>
+                <p>
+                    Every item is presented with care, attention
+                    to detail, and a commitment to honest and
+                    transparent descriptions.
+                </p>
+            </div>
+
+            <div class="about-value">
+                <h3>Preservation</h3>
+                <p>
+                    We believe these letters are more than
+                    collectibles. They are meaningful connections
+                    to our history and heritage.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Catalog CTA -->
+<section class="about-cta section-padding">
+    <div class="container">
+        <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+
+        <h2>Discover the Treasures of Our History</h2>
+
+        <p>
+            Explore our collection of rare and historically
+            significant letters.
+        </p>
+
+        <a href="{{ url_for('letters.catalog') }}" class="btn">
+            Browse Catalog
+        </a>
     </div>
 </section>
 

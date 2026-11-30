@@ -1,72 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Mizrahi Judaica Auctions{% endblock %}</title>
+    <title>{% block title %}Mizrahi Rare Letters{% endblock %}</title>
 
-    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 
 <body>
 
-    <!-- TOP CONTACT BAR -->
     <div class="top-bar">
         <div class="container top-bar-inner">
-            <div class="top-bar-location">
-                Brooklyn, New York
-            </div>
+            <div>Brooklyn, New York</div>
 
-            <div class="top-bar-contact"/>
+            <div class="top-bar-contact">
                 <span>347-492-6508</span>
                 <span>israel@mizrahiauctions.com</span>
             </div>
         </div>
     </div>
 
-    <!-- MAIN NAVIGATION -->
     <header class="site-header">
         <div class="container header-inner">
 
             <a href="{{ url_for('home.index') }}" class="brand">
                 <img
                     src="{{ url_for('static', filename='images/img.png') }}"
-                    alt="Mizrahi Judaica Auctions"
+                    alt="Mizrahi Judaica"
                     class="brand-logo"
                 >
 
                 <div class="brand-text">
                     <span class="brand-name">MIZRAHI</span>
-                    <span class="brand-subtitle">JUDAICA AUCTIONS</span>
+                    <span class="brand-subtitle">RARE LETTERS</span>
                 </div>
             </a>
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">
+            <button class="menu-toggle" id="menu-toggle">
                 ☰
             </button>
-
+            <div class="hero-buttons">
+    <a href="{{ url_for('auth.login') }}" class="btn nav-login">Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn nav-register">Register</a>
+    </div>
             <nav class="main-nav" id="main-nav">
                 <a href="{{ url_for('home.index') }}">Home</a>
-                <a href="{{ url_for('auctions.auctions') }}">Auctions</a>
-                <a href="{{ url_for('about.about') }}">About</a>
+                <a href="{{ url_for('letters.catalog') }}">Browse Catalog</a>
+                <a href="{{ url_for('about.about') }}">About Us</a>
                 <a href="{{ url_for('sell.sell') }}">Sell With Us</a>
                 <a href="{{ url_for('contact.contact') }}">Contact</a>
+                <div class="nav-auth">
+</div>
             </nav>
 
         </div>
     </header>
 
-    <!-- PAGE CONTENT -->
     <main>
+
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <div class="container flash-container">
                     {% for category, message in messages %}
                         <div class="flash-message {{ category }}">
                             {{ message }}
-                            <button class="flash-close" aria-label="Close">&times;</button>
+                            <button class="flash-close">&times;</button>
                         </div>
                     {% endfor %}
                 </div>
@@ -74,44 +75,48 @@
         {% endwith %}
 
         {% block content %}{% endblock %}
+
     </main>
 
-    <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container footer-inner">
 
             <div class="footer-about">
-                <a href="{{ url_for('home.index') }}" class="footer-brand">
+                <a href="{{ url_for('home.index') }}"
+                   class="footer-brand">
+
                     <img
                         src="{{ url_for('static', filename='images/img.png') }}"
-                        alt="Mizrahi Judaica Auctions"
+                        alt="Mizrahi Judaica"
                         class="brand-logo footer-logo"
                     >
+
                     <div class="brand-text">
                         <span class="brand-name">MIZRAHI</span>
-                        <span class="brand-subtitle">JUDAICA AUCTIONS</span>
+                        <span class="brand-subtitle">RARE LETTERS</span>
                     </div>
                 </a>
 
                 <p>
-                    A destination for rare seforim, manuscripts,
-                    Judaica, and treasured Jewish history.
+                    Preserving Jewish history through rare,
+                    historic and handwritten letters.
                 </p>
             </div>
 
             <div class="footer-links">
                 <h3>Explore</h3>
                 <a href="{{ url_for('home.index') }}">Home</a>
-                <a href="{{ url_for('auctions.auctions') }}">Auctions</a>
-                <a href="{{ url_for('about.about') }}">About Us</a>
-                <a href="{{ url_for('sell.sell') }}">Sell With Us</a>
+                <a href="{{ url_for('letters.catalog') }}">Browse Catalog</a>
+                <a href="{{ url_for('letters.catalog', category='Fine Bindings') }}">
+                    Fine Bindings
+                </a>
             </div>
 
             <div class="footer-links">
                 <h3>Get In Touch</h3>
                 <p>Brooklyn, New York</p>
-                <p>718-555-0000</p>
-                <p>info@mizrahiauctions.com</p>
+                <p>347-492-6508</p>
+                <p>israel@mizrahiauctions.com</p>
             </div>
 
         </div>
@@ -119,7 +124,7 @@
         <div class="footer-bottom">
             <div class="container">
                 <p>
-                    &copy; 2026 Mizrahi Judaica Auctions.
+                    &copy; 2026 Mizrahi Judaica.
                     All rights reserved.
                 </p>
             </div>

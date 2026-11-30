@@ -1,45 +1,142 @@
 {% extends "base.html" %}
 
-{% block title %}Contact | Mizrahi Judaica Auctions{% endblock %}
+{% block title %}Contact Us | Mizrahi Rare Letters{% endblock %}
 
 {% block content %}
 
-<section class="page-hero">
-    <p class="eyebrow">GET IN TOUCH</p>
-    <h1>Contact Us</h1>
-    <p>We would be happy to hear from you.</p>
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Contact</h1>
+        <p>
+            Contact us in any way convenient for you
+            and we will be happy to answer your questions.
+        </p>
+    </div>
 </section>
 
-<section class="section-padding">
-    <div class="contact-grid">
 
-        <div class="contact-information">
-            <p class="eyebrow">BROOKLYN, NEW YORK</p>
-            <h2>Let's Connect.</h2>
+<!-- Contact Information and Form -->
+<section class="contact-section section-padding">
+    <div class="container">
 
-            <p>3108 Quentin Road<br>Brooklyn, NY 11234</p>
-            <p>(347) 492-6508</p>
-            <p>info@mizrahiauctions.com</p>
+        <div class="contact-grid">
+
+            <!-- Contact Information -->
+            <div class="contact-details">
+
+                <div class="contact-detail">
+                    <span class="contact-icon">✉</span>
+                    <div>
+                        <h3>Email</h3>
+                        <p>Send us a message using the contact form.</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-icon">☎</span>
+                    <div>
+                        <h3>Phone</h3>
+                        <a href="tel:+13474926508">(347) 492-6508</a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-icon">⌖</span>
+                    <div>
+                        <h3>Address</h3>
+                        <p>3108 Quentin Road</p>
+                        <p>Brooklyn, NY 11234</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+
+                <h2>Send Us a Message</h2>
+
+                <p class="contact-form-intro">
+                    Have a question about our collection
+                    or a rare letter? We would love to hear from you.
+                </p>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="contact-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST"
+                      action="{{ url_for('contact.contact') }}"
+                      class="contact-form">
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="How can we help you?"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
         </div>
 
-        <form method="POST" class="contact-form">
-
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required>
-
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required></textarea>
-
-            <button type="submit" class="button button-primary">
-                Send Message
-            </button>
-
-        </form>
-
     </div>
+</section>
+
+
+<!-- Map -->
+<section class="contact-map">
+    <iframe
+        src="https://www.google.com/maps?q=3108+Quentin+Road,+Brooklyn,+NY+11234&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mizrahi Judaica Auctions location">
+    </iframe>
 </section>
 
 {% endblock %}
