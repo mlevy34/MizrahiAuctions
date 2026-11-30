@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Sell With Us | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">CONSIGN WITH US</p>
+    <h1>Sell With Us</h1>
+    <p>Have seforim or manuscripts to sell?</p>
+</section>
+
+<section class="section-padding">
+
+    <div class="sell-intro">
+        <p class="eyebrow">YOUR COLLECTION</p>
+        <h2>Let Us Help You Find the Right Buyer.</h2>
+
+        <p>
+            From a single rare volume to an entire library,
+            tell us about your collection and begin an inquiry.
+        </p>
+    </div>
+
+    <form method="POST" class="contact-form sell-form">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="item_description">Describe Your Collection</label>
+        <textarea id="item_description" name="item_description"
+                  rows="6" required></textarea>
+
+        <button type="submit" class="button button-primary">
+            Submit Inquiry
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,1488 @@
+/* =========================================================
+   MIZRAHI JUDAICA AUCTIONS
+   Complete Website Stylesheet
+   Theme: Luxury Black, Antique Gold & Warm Ivory
+========================================================= */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   1. COLORS & GLOBAL SETTINGS
+========================================================= */
+
+:root {
+    --black: #090909;
+    --black-soft: #111111;
+    --charcoal: #191919;
+    --charcoal-light: #242424;
+
+    --gold: #b99a61;
+    --gold-light: #d2b77e;
+    --gold-dark: #927443;
+
+    --ivory: #f7f4ed;
+    --cream: #eee9df;
+    --white: #ffffff;
+
+    --text-dark: #25231f;
+    --text-light: #f4f0e8;
+    --muted: #858078;
+
+    --border: #ded8cc;
+    --dark-border: #39342b;
+
+    --heading-font: 'Cormorant Garamond', Georgia, serif;
+    --body-font: 'DM Sans', Arial, sans-serif;
+
+    --container: 1200px;
+    --section-space: 95px;
+
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--ivory);
+    color: var(--text-dark);
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(90%, var(--container));
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: var(--section-space) 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+
+/* =========================================================
+   2. TOP CONTACT BAR
+========================================================= */
+
+.top-bar {
+    background: var(--black);
+    color: #c9c0ae;
+    border-bottom: 1px solid #302719;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.top-bar-inner,
+.top-bar-content {
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.top-bar-contact,
+.top-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar-contact span,
+.top-contact span {
+    color: var(--gold-light);
+}
+
+
+/* =========================================================
+   3. HEADER & NAVIGATION
+========================================================= */
+
+.site-header {
+    position: relative;
+    z-index: 100;
+    background: var(--black-soft);
+    border-bottom: 1px solid rgba(185, 154, 97, 0.45);
+}
+
+.header-inner,
+.header-content,
+.navbar {
+    min-height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+}
+
+/* Brand */
+
+.brand,
+.logo,
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+/* Circular logo image */
+
+.brand-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--gold);
+    padding: 3px;
+    background: var(--white);
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.brand:hover .brand-logo {
+    border-color: var(--gold-light);
+    transform: scale(1.04);
+}
+
+/* Brand typography */
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--white);
+}
+
+.brand-subtitle {
+    color: var(--gold);
+    font-family: var(--body-font);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+/* Navigation */
+
+.main-nav,
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a,
+.nav-links a {
+    position: relative;
+    color: #e7e1d7;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 12px 0;
+}
+
+.main-nav a::after,
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.main-nav a:hover,
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.main-nav a:hover::after,
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-button {
+    border: 1px solid var(--gold);
+    padding: 11px 20px !important;
+    color: var(--gold-light) !important;
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--black) !important;
+}
+
+.nav-button::after {
+    display: none;
+}
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 8px 12px;
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   4. TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(44px, 6vw, 76px);
+}
+
+h2 {
+    font-size: clamp(34px, 4vw, 51px);
+}
+
+h3 {
+    font-size: 27px;
+}
+
+h4 {
+    font-size: 21px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+.eyebrow {
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: var(--black);
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+.gold-line {
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+
+/* =========================================================
+   5. BUTTONS
+========================================================= */
+
+.btn,
+button.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 29px;
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    font-family: var(--body-font);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.btn:hover,
+button.btn:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.btn-dark {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--gold-light);
+}
+
+.btn-dark:hover {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+
+/* =========================================================
+   6. HOMEPAGE HERO
+========================================================= */
+
+.hero {
+    position: relative;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    background-color: var(--black);
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 5, 5, 0.94) 0%,
+        rgba(5, 5, 5, 0.76) 48%,
+        rgba(5, 5, 5, 0.28) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 110px 0;
+}
+
+.hero .eyebrow {
+    color: var(--gold-light);
+}
+
+.hero h1 {
+    color: var(--white);
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.hero h1 span,
+.hero .accent {
+    color: var(--gold-light);
+}
+
+.hero-content p {
+    color: #ddd6ca;
+    max-width: 570px;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    padding: 22px;
+    background: rgba(0, 0, 0, 0.65);
+    border-top: 1px solid rgba(185, 154, 97, 0.3);
+}
+
+.hero-bottom span {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   7. PROCESS / HOW IT WORKS
+========================================================= */
+
+.process-section {
+    background: var(--black-soft);
+    color: var(--white);
+    padding: 85px 0;
+}
+
+.process-section h2,
+.process-section h3 {
+    color: var(--white);
+}
+
+.process-section p {
+    color: #aaa49a;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.process-step {
+    text-align: center;
+    padding: 20px;
+}
+
+.process-step-number {
+    font-family: var(--heading-font);
+    font-size: 44px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.process-step h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.process-step p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   8. CATEGORY GRID
+========================================================= */
+
+.category-section {
+    background: var(--ivory);
+    padding: var(--section-space) 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    transition: var(--transition);
+}
+
+.category-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.92),
+        rgba(0, 0, 0, 0.05)
+    );
+}
+
+.category-card:hover img {
+    transform: scale(1.06);
+}
+
+.category-card-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+    color: var(--white);
+}
+
+.category-card h3 {
+    color: var(--white);
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: #d2c9b9;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   9. FEATURED AUCTIONS
+========================================================= */
+
+.featured-section {
+    background: var(--white);
+    padding: var(--section-space) 0;
+}
+
+.featured-grid,
+.auction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.featured-card,
+.auction-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.featured-card:hover,
+.auction-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.featured-card img,
+.auction-card img {
+    width: 100%;
+    height: 255px;
+    object-fit: cover;
+}
+
+.featured-card-content,
+.auction-card-content {
+    padding: 25px;
+}
+
+.featured-card h3,
+.auction-card h3 {
+    color: var(--black);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.featured-card p,
+.auction-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-category {
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.card-link {
+    display: inline-block;
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+    margin-top: 12px;
+}
+
+.card-link:hover {
+    color: var(--black);
+}
+
+
+/* =========================================================
+   10. SELL WITH US BANNER
+========================================================= */
+
+.sell-banner,
+.sell-section {
+    position: relative;
+    background: var(--black-soft);
+    color: var(--white);
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+.sell-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        transparent,
+        rgba(185, 154, 97, 0.08)
+    );
+}
+
+.sell-banner .container {
+    position: relative;
+    z-index: 2;
+}
+
+.sell-banner h2,
+.sell-section h2 {
+    color: var(--white);
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+.sell-banner p,
+.sell-section p {
+    color: #c5bdae;
+    max-width: 600px;
+}
+
+.sell-banner .btn,
+.sell-section .btn {
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   11. PAGE HERO
+========================================================= */
+
+.page-hero {
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 0;
+    text-align: center;
+}
+
+.page-hero h1 {
+    color: var(--white);
+    font-size: clamp(42px, 5vw, 65px);
+}
+
+.page-hero p {
+    color: #c5bdae;
+    max-width: 650px;
+    margin: 20px auto 0;
+}
+
+.page-hero .eyebrow {
+    color: var(--gold-light);
+}
+
+
+/* =========================================================
+   12. AUCTION LISTING PAGE
+========================================================= */
+
+.auctions-section {
+    padding: var(--section-space) 0;
+    background: var(--ivory);
+}
+
+.auction-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.auction-card {
+    background: var(--white);
+}
+
+.auction-status {
+    display: inline-block;
+    background: var(--black);
+    color: var(--gold-light);
+    padding: 6px 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   13. LOT DETAILS
+========================================================= */
+
+.lot-detail-section {
+    padding: var(--section-space) 0;
+}
+
+.lot-detail-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.lot-detail-image img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 15px;
+}
+
+.lot-detail-info h1 {
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.lot-detail-info p {
+    color: #68635c;
+}
+
+.lot-price {
+    color: var(--gold-dark);
+    font-family: var(--heading-font);
+    font-size: 35px;
+    margin: 25px 0;
+}
+
+.lot-meta {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+}
+
+.lot-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.lot-meta strong {
+    color: var(--black);
+}
+
+
+/* =========================================================
+   14. ABOUT PAGE
+========================================================= */
+
+.about-section {
+    padding: var(--section-space) 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.about-content h2 {
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    color: #6f6a62;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   15. CONTACT PAGE
+========================================================= */
+
+.contact-section {
+    padding: var(--section-space) 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 65px;
+}
+
+.contact-info {
+    background: var(--black-soft);
+    color: var(--white);
+    padding: 40px;
+}
+
+.contact-info h2,
+.contact-info h3 {
+    color: var(--gold-light);
+}
+
+.contact-info p {
+    color: #c9c0ae;
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 40px;
+    border: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   16. FORMS & INPUTS
+========================================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    color: var(--text-dark);
+    background: #fff;
+    border: 1px solid #d9d2c5;
+    border-radius: 0;
+    outline: none;
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 2px rgba(185, 154, 97, 0.12);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaa49a;
+}
+
+
+/* =========================================================
+   17. NEWSLETTER
+========================================================= */
+
+.newsletter-section {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 75px 0;
+    text-align: center;
+    border-top: 1px solid var(--dark-border);
+}
+
+.newsletter-section h2 {
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.newsletter-section p {
+    color: #c5bdae;
+    max-width: 550px;
+    margin: 0 auto 28px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   18. FOOTER
+========================================================= */
+
+.site-footer {
+    background: var(--black);
+    color: #c5bdae;
+    border-top: 2px solid var(--gold-dark);
+}
+
+.footer-inner,
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 65px;
+    padding-top: 70px;
+    padding-bottom: 60px;
+}
+
+.footer-brand {
+    margin-bottom: 22px;
+}
+
+.footer-logo {
+    width: 65px;
+    height: 65px;
+}
+
+.footer-brand .brand-name {
+    color: var(--white);
+}
+
+.footer-brand .brand-subtitle {
+    color: var(--gold);
+}
+
+.footer-about p,
+.footer-column p {
+    color: #a8a095;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-links h3,
+.footer-column h3 {
+    color: var(--gold-light);
+    font-family: var(--body-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.footer-links a,
+.footer-column a {
+    display: block;
+    color: #c5bdae;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.footer-links a:hover,
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid #302719;
+    background: #050505;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #777168;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   19. FLASH MESSAGES
+========================================================= */
+
+.flash-container {
+    padding-top: 15px;
+}
+
+.flash-message {
+    position: relative;
+    padding: 14px 45px 14px 18px;
+    margin-bottom: 12px;
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    color: var(--text-dark);
+}
+
+.flash-close {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    font-size: 21px;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   20. GENERAL UTILITIES
+========================================================= */
+
+.gold-text {
+    color: var(--gold-dark);
+}
+
+.dark-section {
+    background: var(--black-soft);
+    color: var(--white);
+}
+
+.dark-section h2,
+.dark-section h3 {
+    color: var(--white);
+}
+
+.dark-section p {
+    color: #c5bdae;
+}
+
+.ivory-section {
+    background: var(--ivory);
+}
+
+.gold-border {
+    border: 1px solid var(--gold);
+}
+
+.spacer {
+    height: 30px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   21. RESPONSIVE DESIGN - TABLETS
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    :root {
+        --section-space: 75px;
+    }
+
+    .main-nav,
+    .nav-links {
+        gap: 19px;
+    }
+
+    .main-nav a,
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .category-grid,
+    .featured-grid,
+    .auction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-inner,
+    .footer-content {
+        gap: 35px;
+    }
+
+    .lot-detail-grid {
+        gap: 35px;
+    }
+}
+
+
+/* =========================================================
+   22. RESPONSIVE DESIGN - MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+    :root {
+        --section-space: 60px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    /* Top bar */
+
+    .top-bar-inner,
+    .top-bar-content {
+        justify-content: center;
+        text-align: center;
+        padding: 9px 0;
+    }
+
+    .top-bar-contact,
+    .top-contact {
+        display: none;
+    }
+
+    /* Header */
+
+    .header-inner,
+    .header-content,
+    .navbar {
+        min-height: 82px;
+    }
+
+    .brand-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav,
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--black-soft);
+        border-top: 1px solid var(--gold-dark);
+        padding: 15px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-nav.active,
+    .nav-links.active {
+        display: flex;
+    }
+
+    .main-nav a,
+    .nav-links a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid #302719;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 570px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 85px 0;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-bottom {
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .hero-bottom span {
+        font-size: 8px;
+    }
+
+    /* Grids */
+
+    .category-grid,
+    .featured-grid,
+    .auction-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .category-card {
+        min-height: 230px;
+    }
+
+    .process-step {
+        padding: 15px 10px;
+    }
+
+    /* Inner pages */
+
+    .lot-detail-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 320px;
+    }
+
+    .lot-detail-info h1 {
+        font-size: 35px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 28px;
+    }
+
+    /* Footer */
+
+    .footer-inner,
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 50px;
+        padding-bottom: 40px;
+    }
+
+    /* Newsletter */
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form .btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   23. SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .featured-card img,
+    .auction-card img {
+        height: 220px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .page-hero {
+        padding: 75px 0;
+    }
+}
+
+/* =========================================
+   GLOBAL CONTENT ALIGNMENT & SPACING
+========================================= */
+
+/* Keep page content away from the edges */
+.container {
+    width: min(88%, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Give sections comfortable spacing */
+section {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Hero text positioning */
+.hero-content {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Page headings */
+.page-hero {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+/* Main content areas */
+.about-content,
+.lot-detail-info,
+.contact-info,
+.contact-form {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Footer spacing */
+.footer-inner,
+.footer-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Mobile spacing */
+@media (max-width: 760px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero-content {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .about-content,
+    .lot-detail-info,
+    .contact-info,
+    .contact-form {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}

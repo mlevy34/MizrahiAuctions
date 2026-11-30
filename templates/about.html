@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">OUR STORY</p>
+    <h1>About Mizrahi Judaica Auctions</h1>
+    <p>Preserving the treasures of Klal Yisrael.</p>
+</section>
+
+<section class="section-padding">
+    <div class="about-grid">
+
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200"
+                 alt="Rare books and manuscripts">
+        </div>
+
+        <div class="about-content">
+            <p class="eyebrow">TWO DECADES OF EXPERIENCE</p>
+            <h2>A Reputation Unmatched.</h2>
+
+            <p>
+                Mizrahi Judaica Auctions is a Brooklyn auction house
+                dedicated to rare seforim, manuscripts, historical
+                letters and important Judaica.
+            </p>
+
+            <p>
+                Our focus is on preserving and sharing the treasures
+                of Klal Yisrael through carefully presented auctions.
+            </p>
+
+            <a href="{{ url_for('auctions.auctions') }}" class="button button-primary">
+                Explore Auctions
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

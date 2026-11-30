@@ -1,0 +1,207 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mizrahi Judaica Auctions | Preserving the Treasures of Klal Yisrael{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-label">
+            <span class="label-line"></span>
+            NEXT AUCTION · DATE TO BE ANNOUNCED
+        </div>
+
+        <h1>
+            Rare seforim,<br>
+            manuscripts and<br>
+            <span>letters of the gedolim.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Two decades of experience. A reputation unmatched.
+        </p>
+
+        <p class="hero-description">
+            First editions, handwritten letters, archives and fine bindings –
+            every lot photographed and described in English and Hebrew.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('auctions.auctions') }}" class="button button-primary">
+                Join the Auction
+            </a>
+
+            <a href="{{ url_for('auctions.auctions') }}" class="button button-secondary">
+                Browse the Catalog
+            </a>
+        </div>
+
+    </div>
+
+    <div class="container hero-bottom">
+        <div>
+            <span class="hero-bottom-label">LOCATION</span>
+            <strong>Brooklyn, New York</strong>
+        </div>
+
+        <div>
+            <span class="hero-bottom-label">PARTICIPATION</span>
+            <strong>Online bidding from anywhere</strong>
+        </div>
+    </div>
+</section>
+
+
+<section class="process-section">
+    <div class="container process-grid">
+
+        <div class="process-item">
+            <span class="process-number">01</span>
+            <h3>Discover</h3>
+            <p>Explore the catalog - every lot photographed and described in English and Hebrew.</p>
+        </div>
+
+        <div class="process-item">
+            <span class="process-number">02</span>
+            <h3>Register</h3>
+            <p>Create your free bidder account in two minutes. No card needed to look.</p>
+        </div>
+
+        <div class="process-item">
+            <span class="process-number">03</span>
+            <h3>Bid</h3>
+            <p>Place absentee bids any time, or bid live from your phone on auction night.</p>
+        </div>
+
+        <div class="process-item">
+            <span class="process-number">04</span>
+            <h3>Win</h3>
+            <p>Win your lot and we pack and ship it to your door, anywhere in the world.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="catalog-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">NEXT AUCTION</p>
+                <h2>Highlights from the catalog</h2>
+            </div>
+
+            <a href="{{ url_for('auctions.auctions') }}" class="view-all">
+                View all lots →
+            </a>
+        </div>
+
+        <div class="catalog-grid">
+
+            <article class="catalog-card">
+                <a href="{{ url_for('lots.lot_detail', lot_id=101) }}" class="catalog-image">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=900"
+                         alt="Rare Hebrew book">
+                </a>
+                <div class="catalog-info">
+                    <span class="catalog-category">MANUSCRIPTS</span>
+                    <h3>1000+ unpublished hagahot of R. Shabtai Sofer</h3>
+                    <p>Shulhan Arukh, Orach Chaim</p>
+                    <div class="catalog-price">
+                        <span>Opening bid</span>
+                        <strong>$200,000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="catalog-card">
+                <a href="{{ url_for('lots.lot_detail', lot_id=102) }}" class="catalog-image">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                         alt="Historic book collection">
+                </a>
+                <div class="catalog-info">
+                    <span class="catalog-category">INCUNABULA</span>
+                    <h3>Arba’ah Turim, Orach Chaim – Hijar, 1485</h3>
+                    <p>Rare early printed edition</p>
+                    <div class="catalog-price">
+                        <span>Opening bid</span>
+                        <strong>$180,000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="catalog-card">
+                <a href="{{ url_for('lots.lot_detail', lot_id=103) }}" class="catalog-image">
+                    <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=900"
+                         alt="Antique book">
+                </a>
+                <div class="catalog-info">
+                    <span class="catalog-category">FIRST EDITIONS</span>
+                    <h3>Bet Yosef, first edition – Rabbi Joseph Karo</h3>
+                    <p>Historic first edition</p>
+                    <div class="catalog-price">
+                        <span>Opening bid</span>
+                        <strong>$60,000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="catalog-card">
+                <a href="{{ url_for('lots.lot_detail', lot_id=104) }}" class="catalog-image">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=900"
+                         alt="Old manuscript">
+                </a>
+                <div class="catalog-info">
+                    <span class="catalog-category">MANUSCRIPTS</span>
+                    <h3>Autograph folio from R. Chaim Vital’s private book</h3>
+                    <p>Remedies and segullot</p>
+                    <div class="catalog-price">
+                        <span>Opening bid</span>
+                        <strong>$48,000</strong>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="sell-section">
+    <div class="container sell-content">
+        <p class="eyebrow">CONSIGN WITH US</p>
+
+        <h2>Have seforim or manuscripts to sell?</h2>
+
+        <p>
+            From a single rare volume to an entire library, we handle
+            photography, cataloging, marketing and the sale.
+            You get one check and a full accounting.
+        </p>
+
+        <a href="{{ url_for('sell.sell') }}" class="button button-primary">
+            Sell With Us
+        </a>
+    </div>
+</section>
+
+
+<section class="newsletter-section">
+    <div class="container newsletter-content">
+        <p class="eyebrow">STAY INFORMED</p>
+        <h2>Sign up for auction updates</h2>
+        <p>Be the first to hear about upcoming auctions and new collections.</p>
+
+        <form class="newsletter-form" action="#" method="POST">
+            <input type="text" name="first_name" placeholder="First name">
+            <input type="text" name="last_name" placeholder="Last name">
+            <input type="email" name="email" placeholder="Email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

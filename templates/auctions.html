@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Auctions | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">EXPLORE OUR COLLECTIONS</p>
+    <h1>Auctions</h1>
+    <p>Discover rare seforim, manuscripts, first editions and more.</p>
+</section>
+
+<section class="section-padding">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">OUR COLLECTIONS</p>
+            <h2>Explore the Catalog</h2>
+        </div>
+    </div>
+
+    <div class="catalog-grid">
+        {% for lot in lots %}
+        <article class="catalog-card">
+            <a href="{{ url_for('lots.lot_detail', lot_id=lot.id) }}" class="catalog-image">
+                <img src="{{ lot.image }}" alt="{{ lot.name }}">
+            </a>
+            <div class="catalog-info">
+                <span class="catalog-category">{{ lot.category }}</span>
+                <h3>{{ lot.name }}</h3>
+                <p>{{ lot.description }}</p>
+                <div class="catalog-price">
+                    <span>Opening bid</span>
+                    <strong>{{ lot.estimate }}</strong>
+                </div>
+                <a href="{{ url_for('lots.lot_detail', lot_id=lot.id) }}" class="view-all">
+                    View lot →
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

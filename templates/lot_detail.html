@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lot.name }} | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">{{ lot.category }}</p>
+    <h1>{{ lot.name }}</h1>
+</section>
+
+<section class="section-padding">
+    <div class="lot-detail-grid">
+
+        <div class="lot-image">
+            <img src="{{ lot.image }}" alt="{{ lot.name }}">
+        </div>
+
+        <div class="lot-information">
+            <p class="eyebrow">CATALOG LOT #{{ lot.id }}</p>
+            <h2>{{ lot.name }}</h2>
+
+            <p>{{ lot.description }}</p>
+
+            <p>Category: {{ lot.category }}</p>
+
+            <h3>Opening Bid</h3>
+            <p class="lot-estimate">{{ lot.estimate }}</p>
+
+            <a href="{{ url_for('contact.contact') }}" class="button button-primary">
+                Request Information
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

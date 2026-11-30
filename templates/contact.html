@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Mizrahi Judaica Auctions{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="eyebrow">GET IN TOUCH</p>
+    <h1>Contact Us</h1>
+    <p>We would be happy to hear from you.</p>
+</section>
+
+<section class="section-padding">
+    <div class="contact-grid">
+
+        <div class="contact-information">
+            <p class="eyebrow">BROOKLYN, NEW YORK</p>
+            <h2>Let's Connect.</h2>
+
+            <p>3108 Quentin Road<br>Brooklyn, NY 11234</p>
+            <p>(347) 492-6508</p>
+            <p>info@mizrahiauctions.com</p>
+        </div>
+
+        <form method="POST" class="contact-form">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+
+            <button type="submit" class="button button-primary">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}
